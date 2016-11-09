@@ -2,7 +2,7 @@ There are several training CSVs that are be produced by the ML Training Preproce
 
 `learning:survey_training.csv`
 
-|               | Response_1       |  Response_2...  |
+|               | Question_1       |  Question_2...  |
 | ------------- |:----------------:|:---------------:|
 | User_1        |       1          |       0         |
 | User_2        |       2          |        1        |
@@ -13,9 +13,9 @@ There are several training CSVs that are be produced by the ML Training Preproce
 
 |               | Type             |  # of Categories  |
 | ------------- |:----------------:|:-----------------:|
-| Response_1    |     categorical  |       2           |
-| Response_2    |       numerical  |                   |
-| Response_3    |  categorical     |        5          |
+| Question_1    |     categorical  |       2           |
+| Question_2    |       numerical  |                   |
+| Question_3    |  categorical     |        5          |
 
 `learning:college_training.csv`
 
