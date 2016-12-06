@@ -8,9 +8,9 @@ The ML-Predictor or ML-Training will pull the Redis files with the queries parse
 
 The basis commands which are visible to the RabbitMQ client include the training, prediction and enhancing the model. The usages are listed as following:
 
-1. -train colleges students preferences model>
-2. -predict model colleges student k preference>
-3. -enhance model colleges students preferences enhance>
+1. -train colleges students preferences model
+2. -predict model colleges student k preference
+3. -enhance model colleges students preferences enhance
 
 All the parameters are required, each of which is a key stored in the Redis, or a key assigned to the ML-Training to save the training result in Redis and the corresponding value (e.g. parameters in a linear model). For example, the "colleges" should be a key assigned to the colleges training data. It might be a csv file, or a serializable object in Java for efficient access and data reconstruction. 
 
