@@ -1,4 +1,4 @@
-# OkCollege Specification
+# OkCollege
 
 Machine learning for college discovery.
 
@@ -13,6 +13,8 @@ Machine learning for college discovery.
 OkCollege is an online service that allows high school students to fill out
 a short survey and discover colleges that have the highest predicted
 satisfation.
+
+This wiki is designed mostly to get developers up to speed understanding the project and it's architecture, to get predictions for your own survey results, check out [okcollege.io](https://okcollege.io).
 
 ## User Flow
 
@@ -40,17 +42,27 @@ All other services leverage these core services to operate. If communication bet
 
 # Remote Procedure Calls
 
-procedure                     | provider service     | description
-------------------------------|----------------------|--------------------------------------------------------------------------------------
-csv-predict                   | ml-predictor         | Make a prediction using a CSV survey input
-json-predict                  | survey-preprocessor  | Make a prediction using JSON survey input
-generate-survey-training-csv  | survey-preprocessor  | Generate the survey features and descriptors for prediction algorithms using CSVs
-generate-college-training-csv | college-preprocessor | Generate the college features and descriptors for prediction algorithms using CSVs
-train-predictor               | ml-predictor         | Train learning model based off current survey entries and college ranking information
+procedure                              | provider service     | description
+---------------------------------------|----------------------|--------------------------------------------------------------------------------------
+learning:csv-predict                   | ml-predictor         | Make a prediction using a CSV survey input
+learning:json-predict                  | survey-preprocessor  | Make a prediction using JSON survey input
+learning:generate-survey-training-csv  | survey-preprocessor  | Generate the survey features and descriptors for prediction algorithms using CSVs
+learning:generate-college-training-csv | college-preprocessor | Generate the college features and descriptors for prediction algorithms using CSVs
+learning:train-predictor               | ml-predictor         | Train learning model based off current survey entries and college ranking information
 
 ## csv-predict
 
-CSV prediction algorithms use
+CSV prediction algorithms use `learning:model*` (or if the predictor is the trainer, any memory from the training phase) to convert an input survey csv to an output college ranking csv.
+
+See  [input survey csv example](https://github.com/rpiml/okcollege-service-tests/blob/master/src/spec/ex1/sample_input_prediction.csv) and [output college ranking csv example](https://github.com/rpiml/okcollege-service-tests/blob/master/src/spec/ex1/sample_output_prediction.csv).
+
+## json-predict
+
+This procedure calls
+
+## generate-survey-training-csv
+
+## generate-college-training-csv
 
 ## train-predictor
 
