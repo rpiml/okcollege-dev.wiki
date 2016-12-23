@@ -16,15 +16,15 @@ satisfation.
 
 ## User Flow
 
-High school student flow...
-1. Student fills in high school student survey
-2. Student receives prediction for colleges with highest satisfaction
-3. Student filters colleges and adds additional information to narrow the search
+High school student flow...  
+1. Student fills in high school student survey  
+2. Student receives prediction for colleges with highest satisfaction  
+3. Student filters colleges and adds additional information to narrow the search  
 
-Alumni flow...
-1. Alumni fills in alumni survey
+Alumni flow...  
+1. Alumni fills in alumni survey  
 2. Alumni receives prediction and thank you for providing useful information
-   for high school students.
+   for high school students.  
 
 # Architecture Overview
 
@@ -50,7 +50,7 @@ train-predictor               | ml-predictor         | Train learning model base
 
 ## csv-predict
 
-CSV prediction algorithms use 
+CSV prediction algorithms use
 
 ## train-predictor
 
