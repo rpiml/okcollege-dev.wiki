@@ -112,7 +112,11 @@ survey.json                   | Main survey, defining document for features and 
 
 ## learning:college-training.csv
 
+[Example college-training.csv](https://github.com/rpiml/okcollege-service-tests/blob/master/src/spec/ex1/college_training.csv)
+
 ## learning:college-features.csv
+
+[Example college-features.csv](https://github.com/rpiml/okcollege-service-tests/blob/master/src/spec/ex1/college_features.csv)
 
 ## learning:colleges.csv         
 
