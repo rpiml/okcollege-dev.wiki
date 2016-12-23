@@ -36,21 +36,30 @@ core services to communicate. The core services are...
 * **rabbitmq** - Distributed message queuing system, used for inter-service communication and job queuing
 * **nginx** - Used as a reverse-proxy for public facing API calls and serving the website
 
-All other services leverage these services to operate.
+All other services leverage these core services to operate. If communication between two services is needed, an RPC (remote procedure call) should be used. Information that is shared between services can be accessed via redis. For data that is not accessed often and is user-specific, postgres is used.
 
 # Remote Procedure Calls
 
-  |   |  
---|---|--
-  |   |  
-  |   |  
-  |   |  
-  |   |  
-  |   |  
-  |   |  
-  |   |  
-  |   |  
-  |   |  
+procedure                     | provider service     | description
+------------------------------|----------------------|--------------------------------------------------------------------------------------
+csv-predict                   | ml-predictor         | Make a prediction using a CSV survey input
+json-predict                  | survey-preprocessor  | Make a prediction using JSON survey input
+generate-survey-training-csv  | survey-preprocessor  | Generate the survey features and descriptors for prediction algorithms using CSVs
+generate-college-training-csv | college-preprocessor | Generate the college features and descriptors for prediction algorithms using CSVs
+train-predictor               | ml-predictor         | Train learning model based off current survey entries and college ranking information
+
+## csv-predict
+
+CSV prediction algorithms use 
+
+## train-predictor
+
+Calls the predictor to train itself using `learning:survey-training.csv`, `learning:survey-features.csv`, `learning:college-features.csv`, `learning:college-training.csv` and `learning:colleges.csv`.
+
+TODO: In future iterations, this will not be a part of the predictor, but rather a independent service that generates `learning:model*` which is used by the cluster of `ml-predictor`s.
+
+# Redis Keys
+
 
 
 # Services
